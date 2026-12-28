@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.E.G. 古羅馬城 · Level C-1779</title>
+  <style>
+    :root {
+      /* 古風預設：v1 象牙羊皮紙、帝國紫與古銅金 */
+      --bg-paper: #efe6d5;
+      --bg-panel: #f7f1e5;
+      --bg-quote: #e6dac3;
+      --ink-main: #2b2118;
+      --ink-muted: #6b5846;
+      --accent-primary: #5c2d5c;   /* 羅馬帝國紫 */
+      --accent-secondary: #8c6239; /* 古銅金 */
+      --border-rule: #b89f78;
+      --status-color: #4f6d2c;
+      --font-serif: "Georgia", "Times New Roman", "Noto Serif TC", "PMingLiU", serif;
+    }
+
+    /* v2：石疫／白死病蔓延 */
+    body[data-stage="v2"] {
+      --bg-paper: #dcdbd6;
+      --bg-panel: #e9e8e3;
+      --bg-quote: #d0cfc9;
+      --ink-main: #252627;
+      --ink-muted: #5a5d61;
+      --accent-primary: #7a4b2a;
+      --accent-secondary: #8a7f70;
+      --border-rule: #9c9a92;
+      --status-color: #a85a14;
+    }
+
+    /* v3：昔日舊城・火山死區 */
+    body[data-stage="v3"] {
+      --bg-paper: #1c1715;
+      --bg-panel: #26201d;
+      --bg-quote: #312722;
+      --ink-main: #e5d7c8;
+      --ink-muted: #b09b89;
+      --accent-primary: #b83b2a;
+      --accent-secondary: #c98a4b;
+      --border-rule: #5c4335;
+      --status-color: #d9483b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 28px 16px 64px;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(140, 98, 57, 0.08), transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(92, 45, 92, 0.06), transparent 50%);
+      color: var(--ink-main);
+      font-family: var(--font-serif);
+      line-height: 1.8;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-rule);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      padding: 32px 36px;
+      position: relative;
+    }
+
+    .container::before {
+      content: "";
+      display: block;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-secondary), var(--accent-primary), var(--accent-secondary));
+      margin: -32px -36px 24px;
+    }
+
+    header.archive-head {
+      border-bottom: 1px double var(--border-rule);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      color: var(--accent-secondary);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.95rem;
+      color: var(--accent-primary);
+      letter-spacing: 0.04em;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .status-badge {
+      color: var(--status-color);
+      font-weight: bold;
+    }
+
+    .switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 24px;
+    }
+
+    .switcher button {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      padding: 8px 14px;
+      border: 1px solid var(--border-rule);
+      background: transparent;
+      color: var(--ink-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .switcher button.active {
+      background: var(--accent-primary);
+      color: #fff;
+      border-color: var(--accent-primary);
+    }
+
+    .notice-banner {
+      border-left: 3px solid var(--accent-secondary);
+      background: var(--bg-quote);
+      padding: 10px 14px;
+      margin-bottom: 22px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      color: var(--accent-primary);
+      border-bottom: 1px solid var(--border-rule);
+      padding-bottom: 4px;
+      margin: 26px 0 12px;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      color: var(--accent-secondary);
+      margin: 18px 0 8px;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin: 8px 0 16px;
+    }
+
+    li { margin-bottom: 6px; }
+
+    blockquote {
+      margin: 12px 0;
+      padding: 10px 16px;
+      background: var(--bg-quote);
+      border-left: 3px solid var(--accent-primary);
+      color: var(--ink-main);
+    }
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      font-size: 0.85rem;
+      padding: 2px 10px;
+      border: 1px solid var(--border-rule);
+      color: var(--status-color);
+    }
+
+    .strike { text-decoration: line-through; opacity: 0.7; }
+
+    @media (max-width: 640px) {
+      .container { padding: 22px 18px; }
+      .container::before { margin: -22px -18px 18px; }
+      h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body data-stage="v1">
+  <main class="container">
+    <header class="archive-head">
+      <div class="eyebrow">M.E.G. 拉丁調查小組 · 古典卷宗</div>
+      <h1 id="doc-title">Level C-1779 — 古羅馬城</h1>
+      <div class="meta-bar">
+        <span id="doc-time">日期：btc 2025/12/13 12:32</span>
+        <span class="status-badge" id="doc-class">生存難度：宜居</span>
+      </div>
+      <div class="tag-row" id="doc-tags"></div>
+    </header>
+
+    <nav class="switcher" aria-label="文檔版本切換">
+      <button type="button" data-ver="v1" class="active">卷一：古羅馬城</button>
+      <button type="button" data-ver="v2">卷二：古羅馬城（第二版）</button>
+      <button type="button" data-ver="v3">卷三：昔日舊城</button>
+    </nav>
+
+    <div class="notice-banner" id="doc-banner"></div>
+    <article id="doc-content"></article>
+  </main>
+
+  <script>
+    const ARCHIVES = {
+      v1: {
+        stage: "v1",
+        title: "Level C-1779 — 古羅馬城",
+        time: "btc 2025/12/13 12:32",
+        survival: "宜居",
+        tags: ["安全", "穩定", "實體絕跡"],
+        banner: "調查紀錄：城區現況｜卷宗狀態：初始建檔（原型地名保留古稱「義大利亞」／Italia）",
+        html: `
+          <h2>描述</h2>
+          <p>街道鋪設整齊，石板上留有車輛深刻的轍痕，顯示交通頻繁。市集人聲鼎沸，販售葡萄酒、橄欖油與魚醬的攤位林立，空氣中混雜著香料與炊煙的氣息。浴場與劇場仍在開放，居民常常享受娛樂與公共設施。</p>
+          <p>住宅區內，壁畫與馬賽克保存良好，顯示住戶的財力與審美。工坊傳出敲打聲與染料氣味，手工業活動旺盛。公共廣場上，官吏與市民交談，政治與商業事務持續進行。</p>
+          <p>層級是一座古羅馬風格的城市，推特原型位置在義大利亞。遠處能看到龐大的休眠火山，能看到頂端間歇冒出的微弱煙霧。城市中有人類居住，可能是從前廳切入的羅馬人。他們對流浪者極為熱情，常詢問前廳的後續歷史，並願意進行物資交易。</p>
+
+          <h2>基地、前哨與社區</h2>
+          <ul><li><strong>MEG 拉丁調查小組：</strong>由內部的拉丁歷史學家與愛好者組成，常駐於此研究古羅馬的真實樣貌。</li></ul>
+
+          <h2>入口</h2>
+          <ul>
+            <li>自 Level 11 觸摸一個馬爾斯銅像。</li>
+            <li>自 Level 28 倒退方式進入一扇破舊的鉛門。</li>
+            <li>切入 Level 906 一本講述拉丁歷史的書籍（註：該入口因書籍遺失，已失效）。</li>
+            <li>在 Level C-91 的教堂地下室澡堂浸泡 79 秒後，偶爾會昏睡，醒來時會出現在 C-1779 的澡堂中。</li>
+          </ul>
+
+          <h2>出口</h2>
+          <ul>
+            <li>在火山另一端，即層級遠端，低機率會看到一個華麗的大理石拱門。高速衝撞並昏迷後，醒來會切入 <a href="https://backrooms-wiki-cn.wikidot.com/level-c-1290">Level C-1290</a>（危險性高，不建議使用）。</li>
+            <li>城市內偶爾會看到藍色拱門，進入後會回到 <a href="https://backrooms-wiki-cn.wikidot.com/level-28">Level 28</a>。</li>
+            <li>在澡堂泡澡 79 分鐘後閉上眼睛，會切入 <a href="https://backrooms-wiki-cn.wikidot.com/level-37">Level 37</a>。</li>
+            <li><span class="strike"><strong>（未證實）</strong> 跳入火山口可能會切入 <a href="https://backrooms-wiki-cn.wikidot.com/level-c-1289">Level C-1289</a>，不建議嘗試。</span></li>
+            <li>在城市郊外的半夜，有時會出現極其違和的現代捷運站。搭乘後將被帶往<a href="https://backrooms-wiki-cn.wikidot.com/the-hub">樞紐</a>。</li>
+            <li>在城市內部的神廟，偶爾會看到側門插著一柄發光的金色短劍。不開門而拔出劍，將切入 <a href="https://backrooms-wiki-cn.wikidot.com/level-811">Level 811</a>。</li>
+          </ul>
+        `
+      },
+      v2: {
+        stage: "v2",
+        title: "Level C-1779 — 古羅馬城（第二版）",
+        time: "btc 2026/2/25 14:09",
+        survival: "等級 2",
+        tags: ["安全", "不穩定", "實體絕跡"],
+        banner: "---接收到文檔更新---｜部分街區出現「石疫」或「白死病」，MEG 持續監測中。",
+        html: `
+          <h2>描述</h2>
+          <p>街道鋪設整齊，石板上留有車輛深刻的轍痕，顯示交通頻繁。市集人聲鼎沸，販售葡萄酒、橄欖油與魚醬的攤位林立，空氣中混雜著香料與炊煙的氣息。浴場與劇場仍在開放，居民照常享受娛樂與公共設施。</p>
+          <p>住宅區內，壁畫與馬賽克保存良好，顯示住戶的財力與審美。工坊傳出敲打聲與染料氣味，手工業活動旺盛。公共廣場上，官吏與市民交談，政治與商業事務持續進行。</p>
+          <p>層級是一座古羅馬風格的城市，推特原型位置在義大利亞。遠處能看到龐大的休眠火山，能看到頂端間歇冒出的微弱煙霧。城市中有人類居住，可能是從前廳切入的羅馬人。他們對流浪者極為熱情，常詢問前廳的後續歷史，並願意進行物資交易，現在已有一些流浪者尤其歷史愛好者移居到此。</p>
+          <p><strong>⚠️ 近期異常：</strong>部分街區出現灰白色變化，當地居民稱之為「石疫」或「白死病」。MEG 正持續監測中。<strong>請避免進入這些區域。</strong></p>
+
+          <h2>異常現象報告</h2>
+          <h3>灰白街區（Stone Districts）</h3>
+          <ul>
+            <li>街區建築、路面呈現不自然的灰白色，質地類似石灰岩或火山灰凝結物。</li>
+            <li>邊界清晰，範圍在過去三個月內擴大了約 23.7%。</li>
+            <li>區域內溫度比周邊高 5-8°C，偶爾有硫磺味，聲音傳播出現輕微失真。</li>
+          </ul>
+
+          <h3>目擊者證詞節錄</h3>
+          <blockquote><strong>案例 C1779-A01（btc 2026/2/18）</strong>：第七街區整條變灰白，攤販保持伸手姿勢卻如石膏像般有毛孔與衣紋。</blockquote>
+          <blockquote><strong>案例 C1779-A04（btc 2026/2/22）</strong>：鄰居 Gaius 進入第九街區未歸，藍色外衣人形背對呼喚毫無反應。</blockquote>
+          <blockquote><strong>案例 C1779-A06（btc 2026/2/23）</strong>：第五街區麵包店整間變白，麵包師一家四口失蹤。</blockquote>
+          <blockquote><strong>案例 C1779-A08（btc 2026/2/24）</strong>：廣場出現爭吵，老人大喊「維蘇威要醒了」，火山方向見微弱紅光。</blockquote>
+          <blockquote><strong>案例 C1779-A09（btc 2026/2/24）</strong>：祭司 Titus Aurelius 獻祭無效，夢見整座城市變白且熱到無法呼吸。</blockquote>
+
+          <h2>MEG 統計數據與安全建議</h2>
+          <ul>
+            <li><strong>失蹤人數（過去 60 天）：</strong>23 人（12 名當地居民、11 名流浪者）。</li>
+            <li><strong>灰白街區數量：</strong>自 2 月初 3 個增至 9 個（每週新增 1-2 個）。</li>
+            <li><strong>人口變化：</strong>約 15-20% 居民自主撤離，80-85% 仍留守。</li>
+            <li><strong>安全要點：</strong>立即撤離灰白街區、避免夜間外出、禁止觸碰灰白物體、停留逾 72 小時需每日報到。</li>
+          </ul>
+
+          <h2>基地、前哨與社區</h2>
+          <ul><li><strong>MEG 拉丁調查小組：</strong>正執行分階段撤離計畫，並協助願意離開的當地居民了解出口使用方法。</li></ul>
+
+          <h2>入口與出口</h2>
+          <ul>
+            <li>入口同第一版（Level 906 書籍仍失效）。</li>
+            <li>大理石拱門出口已由 MEG 與保民官建立封鎖線；藍色拱門兩週內增加約 40%；郊外捷運站目擊頻率上升。</li>
+          </ul>
+        `
+      },
+      v3: {
+        stage: "v3",
+        title: "Level C-1779 — 昔日舊城",
+        time: "btc 2026/4/28 07:09",
+        survival: "死區",
+        tags: ["極不安全", "高熱煙灰", "不適合生命存在"],
+        banner: "----緊急通知：文檔同步完成----｜層級已轉為死區，所有入口封鎖。",
+        html: `
+          <h2>描述</h2>
+          <p class="strike">街道鋪設整齊，石板上留有車輛深刻的轍痕……（已過時效）</p>
+          <p>層級現已成為一座被毀滅的古羅馬風格城市，充斥碎屑流，神似前廳地球中被毀滅的龐貝。若流浪者仍能保持視力，遠方可見持續噴發的火山，推測原型為維蘇威。城市中已無人類居住，僅有大量被火山灰包覆的人形，可能是遇難的當地居民與失蹤的流浪者。</p>
+          <p>層級內部幾乎無氧，充斥水氣、二氧化碳、一氧化碳、硫化氫、二氧化硫、甲烷等有毒氣體與溫室氣體，溫度極高，平均約 90°C 以上，靠近火山時更可暴增至 2000°C，完全不具備生存條件。</p>
+          <blockquote><strong>觀測註記：</strong>救援人員穿戴防護裝備切入僅 79 秒便因灰塵逼近極限，被迫使裝備內時空水晶碎裂後強行切出；裝備電腦計時異常跳至 4740 秒，全體人員出現身體機能嚴重下降。</blockquote>
+
+          <h2>基地、前哨與社區</h2>
+          <ul><li><strong>MEG 拉丁調查小組：</strong>層級變化後剩餘駐留人員全數失聯，推測已經遇難。</li></ul>
+
+          <h2>入口</h2>
+          <ul>
+            <li>Level 11 嚴重劣化的馬爾斯銅像、Level 28 需衝刺進入的鉛門、Level 906 被灰白石殼包覆的書籍、Level C-91 澡堂 79 秒切入。</li>
+          </ul>
+          <blockquote>⚠️ 以上入口現已被 MEG 全數封鎖。</blockquote>
+
+          <h2>出口</h2>
+          <p>由於層級環境極端惡劣，所有既有出口均無法再被驗證，可靠性已失效。</p>
+        `
+      }
+    };
+
+    const buttons = document.querySelectorAll(".switcher button");
+    const titleEl = document.getElementById("doc-title");
+    const timeEl = document.getElementById("doc-time");
+    const classEl = document.getElementById("doc-class");
+    const tagsEl = document.getElementById("doc-tags");
+    const bannerEl = document.getElementById("doc-banner");
+    const contentEl = document.getElementById("doc-content");
+
+    function renderVersion(key) {
+      const data = ARCHIVES[key];
+      if (!data) return;
+      document.body.dataset.stage = data.stage;
+      titleEl.textContent = data.title;
+      timeEl.textContent = `日期：${data.time}`;
+      classEl.textContent = `生存難度：${data.survival}`;
+      bannerEl.textContent = data.banner;
+      contentEl.innerHTML = data.html;
+      tagsEl.innerHTML = data.tags.map(t => `<span class="tag">${t}</span>`).join("");
+      buttons.forEach(btn => btn.classList.toggle("active", btn.dataset.ver === key));
+    }
+
+    buttons.forEach(btn => btn.addEventListener("click", () => renderVersion(btn.dataset.ver)));
+    renderVersion("v1");
+  </script>
+</body>
+</html>
